@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>ExamGrid — GGSIPU B.Tech End-Term Date Sheet &amp; Centres (Dec 2026 – Jan 2027)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="app-header">
+      <div class="container header-inner">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <a href="#" class="brand">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L22 20H2L12 2Z" fill="#ededed" />
+            </svg>
+            <span translate="no">ExamGrid</span>
+          </a>
+          <span class="brand-sub tabular">Dec 2026 – Jan 2027</span>
+        </div>
+
+        <nav class="nav-tabs" role="tablist" aria-label="App sections">
+          <button type="button" id="tab-datesheet" class="nav-tab" role="tab" aria-selected="true" aria-controls="panel-datesheet">
+            Date Sheet
+          </button>
+          <button type="button" id="tab-centres" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-centres">
+            Exam Centres
+          </button>
+        </nav>
+
+        <button type="button" id="share-link-btn" class="btn-ghost" aria-live="polite">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="share-link-label">Share</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="app-main">
+      <div class="container">
+        <!-- TAB 1: GGSIPU B.Tech End-Term Theory Date Sheet -->
+        <section id="panel-datesheet" role="tabpanel" aria-labelledby="tab-datesheet">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">B.Tech End-Term Date Sheet</h1>
+              <p class="panel-sub tabular">GGSIPU Affiliated Colleges · Regular &amp; Reappear (Dated 03.11.2026)</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+              <div id="semester-tabs" role="group" aria-label="Semester" style="display: flex; gap: 6px; flex-wrap: wrap"></div>
+              <button type="button" id="toggle-date-view" class="btn-ghost">By Date</button>
+            </div>
+          </div>
+
+          <!-- Branch / Batch View -->
+          <div id="ds-branch-view">
+            <div class="surface">
+              <div class="controls-row">
+                <div class="field">
+                  <label for="ds-branch-select" class="field-label">Branch</label>
+                  <select id="ds-branch-select" class="select"></select>
+                </div>
+
+                <div class="field">
+                  <label for="ds-batch-select" class="field-label">Batch / Scheme</label>
+                  <select id="ds-batch-select" class="select"></select>
+                </div>
+
+                <div class="field">
+                  <label for="ds-paper-search" class="field-label">Filter Paper</label>
+                  <div class="input-wrap">
+                    <svg class="input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input
+                      id="ds-paper-search"
+                      type="search"
+                      name="paper-search"
+                      autocomplete="off"
+                      spellcheck="false"
+                      class="input with-icon"
+                      placeholder="Search subject (e.g. Physics, Maths, Java)…"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div id="sem1-track-bar" class="hidden" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+                  <span style="font-size: 12px; color: var(--ink-mute)">Dec 19 Subject:</span>
+                  <button type="button" id="track-ep-btn" class="chip" aria-pressed="true">Engineering Physics - I</button>
+                  <button type="button" id="track-em-btn" class="chip" aria-pressed="false">Electricity &amp; Magnetism</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+                  <span style="font-size: 12px; color: var(--ink-mute)">Dec 22 Subject:</span>
+                  <button type="button" id="track-bee-btn" class="chip" aria-pressed="true">Basics of Electrical Engg.</button>
+                  <button type="button" id="track-deco-btn" class="chip" aria-pressed="false">Digital Electronics (DECO)</button>
+                </div>
+              </div>
+
+              <div id="sem1-std-track-bar" class="hidden" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+                  <span style="font-size: 12px; color: var(--ink-mute)">Dec 17 Subject:</span>
+                  <button type="button" id="std-c-btn" class="chip" aria-pressed="true">Programming in 'C'</button>
+                  <button type="button" id="std-chem-btn" class="chip" aria-pressed="false">Applied Chemistry</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+                  <span style="font-size: 12px; color: var(--ink-mute)">Dec 22 Subject:</span>
+                  <button type="button" id="std-evs-btn" class="chip" aria-pressed="true">Environmental Studies</button>
+                  <button type="button" id="std-es-btn" class="chip" aria-pressed="false">Electrical Science</button>
+                </div>
+              </div>
+
+              <div id="sem7-elective-bar" class="hidden" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+                <div id="sem7-track-pills" class="chip-grid" role="group" aria-label="Filter by track"></div>
+                <button type="button" id="toggle-open-electives" class="pill-btn" aria-pressed="false">
+                  Open Electives
+                </button>
+              </div>
+            </div>
+
+            <!-- Concise Summary Strip -->
+            <div class="summary-strip">
+              <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                <div id="summary-badges" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"></div>
+                <div id="summary-centre-line" style="font-size: 12px; color: var(--ink-body)"></div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <button type="button" id="export-ics-btn" class="btn-ghost">Export .ics</button>
+                <button type="button" id="goto-centre-btn" class="btn-primary">Exam Centres →</button>
+              </div>
+            </div>
+
+            <div id="ds-empty-state" class="surface hidden" style="text-align: center; padding: 32px">
+              <p id="ds-empty-text" style="margin: 0; color: var(--ink-body)"></p>
+            </div>
+
+            <div id="ds-table-wrap" class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Day &amp; Date</th>
+                    <th scope="col">Gap</th>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Code</th>
+                  </tr>
+                </thead>
+                <tbody id="ds-table-body"></tbody>
+              </table>
+            </div>
+
+            <div id="sem7-grouped-list" class="sem7-list hidden"></div>
+          </div>
+
+          <!-- By Date Matrix View -->
+          <div id="ds-date-view" class="hidden">
+            <div class="surface" style="margin-bottom: 14px">
+              <div id="date-pills" style="display: flex; flex-wrap: wrap; gap: 6px"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Branches</th>
+                    <th scope="col">Batch</th>
+                    <th scope="col">Code</th>
+                  </tr>
+                </thead>
+                <tbody id="date-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: GGSIPU Exam Centres -->
+        <section id="panel-centres" role="tabpanel" aria-labelledby="tab-centres" class="hidden">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Where Is My Exam Centre?</h1>
+              <p class="panel-sub">Pick your course and college to see where you write your exam</p>
+            </div>
+            <span id="theory-shift-badge" class="badge badge-blue tabular"></span>
+          </div>
+
+          <div class="surface">
+            <div class="controls-row">
+              <div class="field">
+                <label for="centre-programme-select" class="field-label">1. Course / Programme</label>
+                <select id="centre-programme-select" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="centre-college-select" class="field-label">2. Your College</label>
+                <select id="centre-college-select" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="centre-search-input" class="field-label">Or Search College Name</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                  <input
+                    id="centre-search-input"
+                    type="search"
+                    name="institute-search"
+                    autocomplete="off"
+                    spellcheck="false"
+                    class="input with-icon"
+                    placeholder="Search MAIT, BPIT, MSIT, VIPS…"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-hairline)">
+              <div id="quick-institutes" class="chip-grid"></div>
+              <span id="centre-result-count" class="badge tabular"></span>
+            </div>
+          </div>
+
+          <div id="centres-empty" class="surface hidden" style="text-align: center; padding: 32px; margin-top: 14px">
+            <p id="centres-empty-text" style="margin: 0; color: var(--ink-body)"></p>
+          </div>
+
+          <div id="centres-grid" class="centres-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <span>GGSIPU End-Term Date Sheet (03.11.2026) · Exam Centres (20/11/2026) · Verify with admit card</span>
+        <div class="footer-links">
+          <a href="https://www.ipu.ac.in/exam-datesheet.php" target="_blank" rel="noopener noreferrer">ipu.ac.in</a>
+          <a href="https://www.mait.ac.in" target="_blank" rel="noopener noreferrer">mait.ac.in</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
