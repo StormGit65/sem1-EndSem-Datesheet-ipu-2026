@@ -251,5 +251,27 @@
         </div>
       </div>
     </footer>
+
+    <script>
+      // Watches the site for Netlify's script injection and removes the badge instantly
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          mutation.addedNodes.forEach((node) => {
+            // Checks if the injected node is the Netlify badge wrapper or iframe
+            if (
+              node.tagName === 'NETLIFY-BADGE' ||
+              node.tagName === 'NETLIFY-TOOLBAR' ||
+              node.id === 'netlify-badge' ||
+              (node.tagName === 'IFRAME' && (node.title.includes('Netlify') || node.src.includes('netlify')))
+            ) {
+              node.remove();
+            }
+          });
+        });
+      });
+
+      // Start watching the body for changes
+      observer.observe(document.body, { childList: true, subtree: true });
+    </script>
   </body>
 </html>
