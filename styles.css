@@ -642,10 +642,22 @@ select {
   text-decoration: underline;
 }
 
-.footer-issue-link {
+.footer-issue-link,
+.footer-discord-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.footer-discord-link {
+  color: var(--ink-body);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.footer-discord-link:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
 }
 
 @media (max-width: 640px) {
