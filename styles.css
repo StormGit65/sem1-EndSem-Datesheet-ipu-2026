@@ -642,6 +642,12 @@ select {
   text-decoration: underline;
 }
 
+.footer-issue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 @media (max-width: 640px) {
   .container {
     padding-inline: 14px;

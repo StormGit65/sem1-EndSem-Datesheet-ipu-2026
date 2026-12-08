@@ -735,11 +735,11 @@
     const timing = getSessionTiming(state.semester);
     const [start, end] = timing.ics;
 
-    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ExamGrid//GGSIPU//EN', 'CALSCALE:GREGORIAN'];
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//End Sem Datesheet//GGSIPU//EN', 'CALSCALE:GREGORIAN'];
     papers.forEach((p, idx) => {
       const ymd = p.date.replace(/-/g, '');
       lines.push('BEGIN:VEVENT');
-      lines.push(`UID:ggsipu-${state.semester}-${state.branch}-${p.code}-${idx}@examgrid`);
+      lines.push(`UID:ggsipu-${state.semester}-${state.branch}-${p.code}-${idx}@endsem-datesheet`);
       lines.push(`DTSTART;TZID=Asia/Kolkata:${ymd}T${start}00`);
       lines.push(`DTEND;TZID=Asia/Kolkata:${ymd}T${end}00`);
       lines.push(`SUMMARY:${p.code} ${p.subject} (Sem ${state.semester})`);
